@@ -1,0 +1,47 @@
+@startuml
+
+interface ShootStrategy{
+    + shoot(AbstractAircraft aircraft):List<BaseBullet>
+}
+
+class StraightShootStrategy{
+    - shootNum : final int
+    - power : final int
+    - direction : final int
+
+    + StraightShootStrategy(int shootNum, int power, int direction)
+    + shoot(AbstractAircraft aircraft) : List<BaseBullet>
+}
+
+class ScatterShootStrategy{
+    - shootNum : final int
+    - power : final int
+    - direction : final int
+
+    + ScatterShootStrategy(int shootNum, int power, int direction)
+    + shoot(AbstractAircraft aircraft) : List<BaseBullet>
+}
+
+class RingShootStrategy{
+    - shootNum : final int
+    - power : final int
+    - direction : final int
+
+    + RingShootStrategy(int shootNum, int power, int direction)
+    + shoot(AbstractAircraft aircraft) : List<BaseBullet>
+}
+
+ShootStrategy <|.. StraightShootStrategy
+ShootStrategy <|.. ScatterShootStrategy
+ShootStrategy <|.. RingShootStrategy
+
+class AbstractAircraft{
+    # shootStrategy : ShootStrategy
+
+    + setShootStrategy(ShootStrategy shootStrategy) : void
+    + shoot() : List<BaseBullet>
+}
+
+ShootStrategy <--o AbstractAircraft
+
+@enduml

@@ -1,0 +1,87 @@
+@startuml
+
+interface PropFactory
+{
+    + {abstract} createProp(int locationX, int locationY)
+}
+
+class FireSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class BombSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class BombPlusSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class HpSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class BananaSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class RandomSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+class ShieldSupplyFactory
+{
+    + createProp(int locationX, int locationY)
+}
+
+PropFactory <|.. FireSupplyFactory
+PropFactory <|.. BombSupplyFactory
+PropFactory <|.. BombPlusSupplyFactory
+PropFactory <|.. HpSupplyFactory
+PropFactory <|.. BananaSupplyFactory
+PropFactory <|.. RandomSupplyFactory
+PropFactory <|.. ShieldSupplyFactory
+
+abstract class AbstractProp
+{
+    + {abstract} activate() : void
+}
+class FireSupply
+{
+    + activate() : void
+}
+class BombSupply
+{
+    + activate() : void
+}
+class BombPlusSupply
+{
+    + activate() : void
+}
+class HpSupply
+{
+    + activate() : void
+}
+class BananaSupply
+{
+    + activate() : void
+}
+class RandomSupply
+{
+    + activate() : void
+}
+class ShieldSupply
+{
+    + activate() : void
+}
+
+AbstractProp <|-- FireSupply
+AbstractProp <|-- BombSupply
+AbstractProp <|-- BombPlusSupply
+AbstractProp <|-- HpSupply
+AbstractProp <|-- RandomSupply
+AbstractProp <|-- ShieldSupply
+AbstractProp <|-- BananaSupply
+
+AbstractProp <.. PropFactory
+@enduml

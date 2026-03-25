@@ -1,0 +1,245 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class AbstractFlyingObject
+{
+    # locationX:int
+    # locationY:int
+    # speedX:int
+    # speedY:int
+    # image:BufferedImage
+    # width:int
+    # height:int
+    # isValid:boolean
+
+    + AbstractFlyingObject(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+    + crash(AbstractFlyingObject flyingObject):boolean
+    + setLocation(double locationX, double locationY):void
+    + getLocationX():int
+    + getLocationY():int
+    + getSpeedY():int
+    + getImage():BufferedImage
+    + getWidth():int
+    + getHeight():int
+    + notValid():boolean
+    + vanish():void
+}
+abstract class AbstractAircraft
+{
+	# maxHp:int
+    # hp:int
+    # cycleTime : int
+    # shootCycle : int
+    # shootStrategy : ShootStrategy
+    - bananaSlipping : boolean
+    - bananaSpeedX : int
+    - bananaSpeedY : int
+
+    + AbstractAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + decreaseHp(int decrease):void
+    + getHp():int
+    + setHp(int hp) : void
+    + getMaxHp() : int
+    + {abstract} shoot():List<BaseBullet>
+    + setShootStrategy(ShootStrategy shootStrategy) : void
+    + timeCountAndNewCycleJudgeHero() : boolean
+    + setShootCycle(int shootCycle) : void
+    + getShootCycle() : int
+    + slipByBanana() : void
+    + forward() : void
+    - setLocationX() : void
+    - setLocationY() : void
+ }
+
+
+class HeroAircraft {
+    - {static} instance : HeroAircraft
+    - initHp : int
+    - initShootCycle : int
+    - isSetShield : boolean
+    - isBananaMode : boolean
+
+    - HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + {static} getInstance() : HeroAircraft
+    + switchToScatter() : void
+    + switchToRing() : void
+    + switchToStraight() : void
+    + {static} resetInstance() : void
+    + setShield(boolean isSetShield) : void
+    + isShield() : boolean
+    + isBananaMode() : boolean
+    + setBananaMode(boolean bananaMode) : void
+}
+
+abstract class AbstractEnemy {
+    + AbstractEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + update() : void
+    + {abstract} canDropProp() : boolean
+    + {abstract} getScore() : int
+    + {abstract} getPropDropRate() : double
+    + {abstract} getMaxPropNum() : int
+    + {abstract} dropProp() : List<AbstractProp>
+}
+
+class MobEnemy {
+    + MobEnemy(int locationX, int locationY,
+    int speedX, int speedY, int hp)
+    + forward():void
+    + update() : void
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + dropProp() : List<AbstractProp>
+}
+
+class EliteEnemy {
+    + EliteEnemy(int locationX, int locationY,
+     int speedX, int speedY, int hp)
+    + forward() : void
+    + update() : void
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + dropProp() : List<AbstractProp>
+}
+
+class ElitePlusEnemy{
+    + ElitePlusEnemy(int locationX, int locationY
+    , int speedX, int speedY, int hp)
+    + forward() : void
+    + update() : void
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + dropProp() : List<AbstractProp>
+}
+
+class BossEnemy{
+    + BossEnemy(int locationX, int locationY,
+     int speedX, int speedY, int hp)
+    + forward() : void
+    + vanish() : void
+    + update() : void
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + dropProp() : List<AbstractProp>
+}
+
+AbstractAircraft <|-- HeroAircraft
+AbstractAircraft <|-- AbstractEnemy
+
+AbstractEnemy <|-- MobEnemy
+AbstractEnemy <|-- EliteEnemy
+AbstractEnemy <|-- ElitePlusEnemy
+AbstractEnemy <|-- BossEnemy
+
+abstract class BaseBullet
+{
+    - power:int
+    + BaseBullet(int locationX, int locationY, int speedX, int speedY, int power)
+    + forward():void
+	+ getPower():int
+}
+
+class HeroBullet {
+    + HeroBullet(int locationX, int locationY,int speedX, int speedY, int power)
+    + update() : void
+}
+
+class EnemyBullet {
+    + EnemyBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+    + update() : void
+}
+
+class HeroBananaBullet{
+    + HeroBananaBullet(int locationX, int locationY,
+    int speedX, int speedY, int power)
+    + update() : void
+    + onHit(AbstractAircraft enemy) : void
+}
+
+class HeroRingBullet {
+    + HeroRingBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+    + update() : void
+}
+
+class HeroScatterBullet {
+    + HeroScatterBullet(int locationX, int locationY,
+     int speedX, int speedY, int power)
+    + update() : void
+}
+
+BaseBullet <|-- HeroBullet
+BaseBullet <|-- EnemyBullet
+
+HeroBullet <|-- HeroBananaBullet
+HeroBullet <|-- HeroScatterBullet
+HeroBullet <|-- HeroRingBullet
+
+AbstractFlyingObject <|-- AbstractAircraft
+AbstractFlyingObject <|-- BaseBullet
+
+abstract class AbstractProp {
+    + AbstractProp(int locationX, int locationY, int speedX, int speedY)
+    + {abstract} activate(HeroAircraft heroAircraft) : void
+}
+
+class FireSupply {
+    + FireSupply(int locationX, int locationY, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+}
+
+class FirePlusSupply{
+    + FirePlusSupply(int locationX, int locationY, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+}
+
+class BombSupply {
+    + BombSupply(int locationX, int locationY, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+    + addAllObservers(List<? extends BombObserver> observers) : void
+    + notifyObservers() : void
+}
+
+class HpSupply {
+    + HpSupply(int locationX, int locationX, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+}
+
+class BananaSupply{
+    + BananaSupply(int locationX, int locationX, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+}
+
+class RandomSupply{
+    + RandomSupply(int locationX, int locationX, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+    + transToActualProp() : void
+    + setTransformed(boolean transformed) : void
+}
+
+class ShieldSupply{
+    + ShieldSupply(int locationX, int locationX, int speedX, int speedY)
+    + activate(HeroAircraft heroAircraft)
+}
+
+AbstractFlyingObject <|-- AbstractProp
+AbstractProp <|-- FireSupply
+AbstractProp <|-- BombSupply
+AbstractProp <|-- HpSupply
+AbstractProp <|-- FirePlusSupply
+AbstractProp <|-- BananaSupply
+AbstractProp <|-- RandomSupply
+AbstractProp <|-- ShieldSupply
+
+@enduml

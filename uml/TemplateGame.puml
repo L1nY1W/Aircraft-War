@@ -1,0 +1,45 @@
+@startuml
+
+class Game{
+    # enemyGenerateCycle : int
+    # enemyMaxNumber : int
+
+    + action() : void
+    + {abstract} initDifficulty() : void
+    + {abstract} increaseDifficulty() : void
+}
+
+class EasyGame{
+    - backGroundTop : int
+
+    + EasyGame()
+    + backgroundPaint(Graphics g) : void
+    + initDifficulty() : void
+    + increaseDifficulty() : void
+}
+
+class NormalGame{
+    - backGroundTop : int
+    + hero : HeroAircraft
+
+    + NormalGame()
+    + backgroundPaint(Graphics g) : void
+    + initDifficulty() : void
+    + increaseDifficulty() : void
+}
+
+class HardGame{
+    - backGroundTop : int
+    + hero : HeroAircraft
+
+    + HardGame()
+    + backgroundPaint(Graphics g) : void
+    + initDifficulty() : void
+    + increaseDifficulty() : void
+}
+
+Game <|-- EasyGame
+Game <|-- NormalGame
+Game <|-- HardGame
+
+@enduml

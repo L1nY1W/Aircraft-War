@@ -1,0 +1,41 @@
+@startuml
+
+interface DataDao{
+    + getAllData() : List<Data>
+    + addData(Data data) : void
+}
+
+class Data{
+    - playerName : String
+    - score : int
+    - recordTime : Date
+
+    + Data(String playerName, int score)
+    + getPlayerName() : String
+    + getScore() : int
+    + getRecordTime() : Date
+    + toString() : String
+}
+
+class DataDaoImpl{
+    - data : List<Data>
+    - {static} FILE_NAME : final String
+    + DataDaoImpl()
+    - loadData() : void
+    - saveScores() : void
+    + addData(Data newData) : void
+    + getAllData() : List<Data>
+}
+
+class DaoPatternDemo{
+    - {static} dataDao : DataDao
+    + {static} addData(int score) : void
+    + {static} displayRanking() : void
+    - {static} displayFormattedRanking(List<Data> dataList) : void
+}
+
+DataDao <|.. DataDaoImpl
+Data <-- DataDaoImpl
+DataDao <.. DaoPatternDemo
+
+@enduml

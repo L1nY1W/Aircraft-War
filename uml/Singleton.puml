@@ -1,0 +1,31 @@
+@startuml
+
+class Game{
+    - heroAircraft : HeroAircraft
+}
+
+
+class HeroAircraft {
+    - {static} instance : HeroAircraft
+    - initHp : int
+    - initShootCycle : int
+    - isSetShield : boolean
+    - isBananaMode : boolean
+
+    - HeroAircraft(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + {static} getInstance() : HeroAircraft
+    + switchToScatter() : void
+    + switchToRing() : void
+    + switchToStraight() : void
+    + {static} resetInstance() : void
+    + setShield(boolean isSetShield) : void
+    + isShield() : boolean
+    + isBananaMode() : boolean
+    + setBananaMode(boolean bananaMode) : void
+}
+
+HeroAircraft <-- HeroAircraft
+HeroAircraft <-- Game : getInstance()
+
+@enduml

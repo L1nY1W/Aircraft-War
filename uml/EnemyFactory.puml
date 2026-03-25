@@ -1,0 +1,82 @@
+@startuml
+
+interface EnemyFactory
+{
+    + {abstract} createEnemy() : void
+}
+class MobEnemyFactory
+{
+    + createEnemy() : void
+}
+class EliteEnemyFactory
+{
+    + createEnemy() : void
+}
+class ElitePlusEnemyFactory
+{
+    + createEnemy() : void
+}
+class BossEnemyFactory
+{
+    + createEnemy() : void
+}
+
+EnemyFactory <|.. MobEnemyFactory
+EnemyFactory <|.. EliteEnemyFactory
+EnemyFactory <|.. ElitePlusEnemyFactory
+EnemyFactory <|.. BossEnemyFactory
+
+abstract class AbstractEnemy
+{
+    + {abstract} canDropProp() : boolean
+    + {abstract} getScore() : int
+    + {abstract} getPropDropRate() : double
+    + {abstract} getMaxPropNum() : int
+    + {abstract} shoot():List<BaseBullet>
+    + {abstract} dropProp() : List<AbstractProp>
+}
+class MobEnemy
+{
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + shoot():List<BaseBullet>
+    + dropProp() : List<AbstractProp>
+}
+class EliteEnemy
+{
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + shoot():List<BaseBullet>
+    + dropProp() : List<AbstractProp>
+}
+class ElitePlusEnemy
+{
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + shoot():List<BaseBullet>
+    + dropProp() : List<AbstractProp>
+}
+class BossEnemy
+{
+    + canDropProp() : boolean
+    + getScore() : int
+    + getPropDropRate() : double
+    + getMaxPropNum() : int
+    + shoot():List<BaseBullet>
+    + dropProp() : List<AbstractProp>
+}
+
+AbstractEnemy <|-- MobEnemy
+AbstractEnemy <|-- EliteEnemy
+AbstractEnemy <|-- ElitePlusEnemy
+AbstractEnemy <|-- BossEnemy
+
+EnemyFactory ..> AbstractEnemy
+
+@enduml

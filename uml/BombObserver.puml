@@ -1,0 +1,55 @@
+@startuml
+
+interface BombObserver{
+    + update() : void
+}
+
+class AbstractEnemy{
+    + update() : void
+}
+
+class BaseBullet{
+    + update() : void
+}
+
+class EnemyBullet{
+    + update() : void
+}
+
+BombObserver <|.. AbstractEnemy
+BombObserver <|.. BaseBullet
+BaseBullet <|-- EnemyBullet
+
+class MobEnemy{
+    + update() : void
+}
+
+class EliteEnemy{
+    + update() : void
+}
+
+class ElitePlusEnemy{
+    + update() : void
+}
+
+AbstractEnemy <|-- MobEnemy
+AbstractEnemy <|-- EliteEnemy
+AbstractEnemy <|-- ElitePlusEnemy
+
+class BombSupply{
+    - observerList : List<BombObserver>
+    + addAllObservers() : void
+    + notifyObservers() : void
+    + activate() : void
+}
+
+BombSupply o--> BombObserver
+
+class Game{
+    - crashCheckAction() : void
+    - bombScore() : int
+}
+
+Game ..> BombSupply
+
+@enduml
